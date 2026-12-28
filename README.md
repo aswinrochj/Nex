@@ -1,8 +1,25 @@
 # Nex
 
+![Five Nex screens: home, a hackathon, the calendar, an info card with a QR code, and analytics](docs/screenshots/overview.png)
+
 An offline Android app for tracking hackathons, internships, interviews, events, birthdays and deadlines. No account and no server: records stay on the phone.
 
 What works, what was tested and what is left: [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md).
+
+## Screenshots
+
+The records shown are made up.
+
+<p align="center">
+  <img src="docs/screenshots/home.png" width="250" alt="Home: what is next, counts and quick add">
+  <img src="docs/screenshots/detail.png" width="250" alt="A hackathon with its timeline">
+  <img src="docs/screenshots/calendar.png" width="250" alt="Calendar with the plans for a day">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/qr.png" width="250" alt="Info card with a QR code to share">
+  <img src="docs/screenshots/analytics.png" width="250" alt="Analytics: counts and success rates">
+</p>
 
 ## Install
 

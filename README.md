@@ -75,3 +75,7 @@ The version is `version` in `pubspec.yaml`. The launcher icon is in `android/app
 
 - [Architecture](docs/ARCHITECTURE.md): layers, notifications, encryption, backup, known limits
 - [Database schema](docs/DATABASE_SCHEMA.md): tables, the reasons behind them, migrations
+
+## Licence
+
+[MIT](LICENSE). The libraries that Nex uses have their own licences.

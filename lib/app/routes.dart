@@ -11,6 +11,7 @@ abstract final class Routes {
   static const interviews = '/interviews';
   static const deadlines = '/deadlines';
   static const search = '/search';
+  static const smartImport = '/import';
   static const settings = '/settings';
   static const upcomingReminders = '/reminders';
   static const reminderSettings = '/settings/reminders';

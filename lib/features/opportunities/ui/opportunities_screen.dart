@@ -40,6 +40,11 @@ class OpportunitiesScreen extends ConsumerWidget {
         title: const Text('Opportunities'),
         actions: [
           IconButton(
+            tooltip: 'Smart Import',
+            icon: const Icon(Icons.content_paste_go),
+            onPressed: () => context.push(Routes.smartImport),
+          ),
+          IconButton(
             tooltip: 'Interviews',
             icon: const Icon(Icons.work_outline),
             onPressed: () => context.push(Routes.interviews),

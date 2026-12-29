@@ -66,7 +66,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Increase for every schema change, and add a step to [migration] and a
   /// case to test/core/migration_test.dart.
-  static const currentVersion = 3;
+  static const currentVersion = 4;
 
   @override
   int get schemaVersion => currentVersion;
@@ -89,6 +89,8 @@ class AppDatabase extends _$AppDatabase {
         await m.addColumn(events, events.link);
         await m.addColumn(deadlines, deadlines.link);
       }
+      // Version 4 has the same tables, but more opportunity categories. The
+      // new number makes older apps refuse its backups with a clear message.
     },
     beforeOpen: (details) => customStatement('PRAGMA foreign_keys = ON'),
   );

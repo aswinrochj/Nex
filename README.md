@@ -21,6 +21,30 @@ The records shown are made up.
   <img src="docs/screenshots/analytics.png" width="250" alt="Analytics: counts and success rates">
 </p>
 
+## Smart Import
+
+New in 0.5.0. Paste a message, email or announcement about an event, and Nex fills in the details for you.
+
+1. Open **Smart Import** from Home or from the top of Opportunities.
+2. Paste the text and press **Find details**.
+3. Check the result, correct what is wrong, and press **Save**. Nothing is saved before that.
+
+What it looks for:
+
+- Name, organizer, category, topics and location
+- Dates and times: the event, registration, submission, interviews, results
+- Links and contacts
+- Eligibility, team size, fees, prizes, and support such as travel or accommodation
+
+What it does with them:
+
+- Marks what it is not sure about, such as a date without a year, and leaves out what the text does not say.
+- Sets your default reminders for the dates.
+- Tells you if you may already have the event. You can add to that entry or save a separate one.
+- Keeps the original text as a note, unless you turn that off.
+
+It uses fixed rules, not an AI model. There is nothing to download, it works offline, and the text stays on the phone. It reads English text about one event at a time, and unusual wording can be read wrongly, so compare the result with the text. How it works: [Architecture](docs/ARCHITECTURE.md#smart-import).
+
 ## Install
 
 1. On the phone, download the APK from the [latest release](https://github.com/aswinrochj/Nex/releases/latest).

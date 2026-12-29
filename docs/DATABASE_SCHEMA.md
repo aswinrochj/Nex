@@ -1,4 +1,4 @@
-# Database schema (v3)
+# Database schema (v4)
 
 Defined in `lib/core/database/tables.dart`, with Drift on SQLite. The file is encrypted, so ordinary SQLite tools cannot open it. See [Encryption](ARCHITECTURE.md#encryption).
 
@@ -93,8 +93,9 @@ Rows go by `ON DELETE CASCADE` in one transaction. After it commits, the app can
 | 1 | First release |
 | 2 | `reminders` gains `opportunity_id` and `message`. SQLite cannot change a `CHECK`, so the table is rebuilt and its rows copied |
 | 3 | `events` and `deadlines` gain `link` |
+| 4 | Same tables. More opportunity categories: conference, fellowship, paper submission, webinar, placement. The new number makes older apps refuse such backups with a clear message |
 
-Backups from versions 1 and 2 can be restored: the missing columns stay empty.
+Backups from every earlier version can be restored: missing columns stay empty.
 
 To change a table:
 

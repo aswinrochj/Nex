@@ -16,6 +16,7 @@ An item is ticked only when it is implemented and tested. "Device" means the rel
 - [x] **Requested after the first release (0.2.0)**: custom reminders with a message on every record, alerts visible on each record and in one list, test alarm, name in the greeting
 - [x] **Requested after 0.2.0 (0.3.0)**: info card on every record, QR code, sharing as a picture with a message and link, link field for events and deadlines
 - [x] **Requested after 0.3.0 (0.4.0)**: records, attachments and automatic backups encrypted on the phone, exports encrypted with a password and restored in the app, optional app lock, recovery screen, no copies in Android's backup or phone transfer
+- [x] **Requested after 0.4.0 (0.5.0)**: Smart Import, which reads the details of an event from pasted text with fixed rules, review before saving, duplicate check, five more opportunity categories
 - [ ] **10. Testing and release**: see "Left to do"
 
 ## Acceptance criteria
@@ -46,7 +47,7 @@ An item is ticked only when it is implemented and tested. "Device" means the rel
 ## Tests
 
 - `flutter analyze`: no issues
-- `flutter test`: 230 tests pass
+- `flutter test`: 287 tests pass
 - `integration_test/full_flow_test.dart`: passes on the emulator in airplane mode
 - Performance, on a laptop with about 9,000 records: screens load their data in under 0.15 s, a full restore takes 1.3 s
 
@@ -67,6 +68,7 @@ Needs a decision from the owner:
 Not checked yet:
 
 - [ ] A real phone. Some manufacturers' battery savers delay or block reminders, which an emulator cannot show
+- [ ] Smart Import with many real messages. It was tested with written examples of common kinds
 - [ ] Android versions other than 16. The app is built for 7.0 and later
 - [ ] Sharing a backup to an app that receives it. The app's side was seen working
 - [ ] The app lock with a real fingerprint or face, and how long encryption takes on a slower phone with many large attachments

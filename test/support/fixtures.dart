@@ -28,6 +28,7 @@ import 'package:productivity_app/features/opportunities/data/opportunity_reposit
 import 'package:productivity_app/features/opportunities/domain/opportunity_enums.dart';
 import 'package:productivity_app/features/reminders/data/reminder_repository.dart';
 import 'package:productivity_app/features/settings/data/settings_repository.dart';
+import 'package:productivity_app/features/smart_import/data/import_repository.dart';
 
 LocalDate d(String text) => LocalDate.parse(text);
 LocalTime t(String text) => LocalTime.parse(text);
@@ -135,6 +136,15 @@ class TestEnvironment {
   late final deadlines = DriftDeadlineRepository(db, notes, reminders, clock);
   late final interviews = DriftInterviewRepository(db, notes, reminders, clock);
   late final agenda = DriftAgendaRepository(db);
+  late final imports = ImportRepository(
+    db: db,
+    opportunities: opportunities,
+    milestones: milestones,
+    events: events,
+    notes: notes,
+    settings: settings,
+    now: clock,
+  );
   late final store = AttachmentStore(
     Directory('${root.path}/attachments'),
     sealer,

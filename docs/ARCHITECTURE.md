@@ -31,6 +31,7 @@ lib/
   features/
     dashboard/ calendar/ analytics/ search/ settings/
     opportunities/ milestones/ interviews/ events/ deadlines/
+    smart_import/                               Reads the details of an event from pasted text
     agenda/ notes/ reminders/ attachments/      Shared by the features above
 test/                     Mirrors lib/; support/ has the harness and sample data
 integration_test/         The full flow, on a device
@@ -50,6 +51,21 @@ Custom reminders have their own date, time and message. The planner finds what t
 The "Upcoming reminders" screen and the Reminders section of each record show the scheduler's own plan (`NotificationScheduler.upcoming`), so they cannot differ from what will be delivered. The one-minute test in Settings goes through the same Android alarm as a reminder.
 
 Custom reminders and those counted in minutes or hours use exact alarms if the user allows them, and fall back to inexact ones. Day-based reminders are always inexact, which saves battery.
+
+## Smart Import
+
+`extractDetails` turns a text into `ExtractedDetails`. It is pure Dart with fixed rules, and has no model, network access or side effects.
+
+1. The text is evened out: spaces, quotes, chat formatting and abbreviations.
+2. `findDates` finds every date and range, and the words next to each one decide what it is for. If those say nothing, the line above is used, for tables such as "Registration deadline" over a date.
+3. A missing year is taken from the other dates in the text, then from the day of the week, then the next time that day comes. Every assumption is stored as a `doubt` that the review screen shows.
+4. Unknown values stay null. A benefit is listed only if the text mentions it, and as "not confirmed" if the text says "may".
+
+`ReviewScreen` lets the user correct everything. `ImportRepository` then saves through the same repositories as the forms, in one transaction. An opportunity's dates become milestones and the original text becomes a note, so reminders, the calendar, analytics, search and backups need no code of their own.
+
+`Fingerprint.compare` looks for a record that may be the same, by name, organizer, date and link. "Add to it" only fills empty fields and adds new dates.
+
+To improve the rules, add the text that was read wrongly to `test/features/smart_import_test.dart` first. That file also checks that no text of the maximum length takes long, because a careless pattern can take minutes.
 
 ## Info cards
 
@@ -115,6 +131,7 @@ Exact versions are in `pubspec.lock`. These were added to the ones in the brief:
 - **Alarm limit.** Some phones allow an app about 500 pending alarms. The nearest 250 are scheduled, and the rest follow when the app is next opened.
 - **Delivery is not guaranteed.** Battery optimisation on some phones delays or drops alarms. Settings says so.
 - **Texts of scheduled reminders are not encrypted.** `flutter_local_notifications` keeps them in the app's private preferences, because Android must show them while the app is not running. "Hide details in notifications" leaves names and dates out.
+- **Smart Import is a set of rules.** It reads English texts about one event. Unusual wording can put a date under the wrong heading, so the user checks every import.
 - **A forgotten backup password cannot be recovered.**
 - **A rooted or infected phone** can read whatever the running app can read.
 - Before Android 13, turning on the app lock also blocks screenshots.

@@ -5,6 +5,11 @@ enum OpportunityCategory {
   scholarship('Scholarship'),
   workshop('Workshop'),
   certification('Certification'),
+  conference('Conference'),
+  fellowship('Fellowship'),
+  paper('Paper submission'),
+  webinar('Webinar'),
+  placement('Placement'),
   other('Other');
 
   const OpportunityCategory(this.label);

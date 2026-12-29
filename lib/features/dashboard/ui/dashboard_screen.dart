@@ -110,6 +110,19 @@ class DashboardScreen extends ConsumerWidget {
               ]),
               const SectionHeader('Quick add'),
               QuickActions(onSelected: (action) => context.push(action.route)),
+              const SizedBox(height: Insets.sm),
+              Card(
+                child: ListTile(
+                  leading: Icon(
+                    Icons.content_paste_go,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  title: const Text('Smart Import'),
+                  subtitle: const Text('Paste a text to fill in the details'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push(Routes.smartImport),
+                ),
+              ),
               _section('Overdue', agenda.overdue),
               _section('Also today', agenda.today),
               _section('Next interview', [?agenda.nextInterview]),

@@ -30,6 +30,7 @@ import '../features/settings/ui/backup_screen.dart';
 import '../features/settings/ui/privacy_screen.dart';
 import '../features/settings/ui/reminder_settings_screen.dart';
 import '../features/settings/ui/settings_screen.dart';
+import '../features/smart_import/ui/import_screen.dart';
 import 'app_shell.dart';
 import 'routes.dart';
 
@@ -51,6 +52,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       _page(Routes.interviews, (_) => const InterviewsScreen()),
       _page(Routes.deadlines, (_) => const DeadlinesScreen()),
       _page(Routes.search, (_) => const SearchScreen()),
+      _page(Routes.smartImport, (_) => const ImportScreen()),
       _page(Routes.settings, (_) => const SettingsScreen()),
       _page(Routes.upcomingReminders, (_) => const UpcomingRemindersScreen()),
       _page(Routes.reminderSettings, (_) => const ReminderSettingsScreen()),

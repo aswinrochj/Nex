@@ -4,6 +4,7 @@ import '../../features/deadlines/domain/deadline_enums.dart';
 import '../../features/events/domain/event_enums.dart';
 import '../../features/interviews/domain/interview_enums.dart';
 import '../../features/milestones/domain/milestone_enums.dart';
+import '../../features/money/domain/money_category.dart';
 import '../../features/opportunities/domain/opportunity_enums.dart';
 import '../../features/reminders/domain/reminder_spec.dart';
 import 'converters.dart';
@@ -358,6 +359,36 @@ class ScheduledNotifications extends Table {
   List<Set<Column>> get uniqueKeys => [
     {reminderId, occurrenceDate},
   ];
+}
+
+/// Money spent or received, in hundredths of the currency (paise, cents).
+/// Added in version 5.
+@DataClassName('MoneyEntry')
+@TableIndex(name: 'money_entries_date', columns: {#date})
+class MoneyEntries extends _KeyedTable {
+  IntColumn get amount => integer()();
+  TextColumn get category => textEnum<MoneyCategory>()();
+  TextColumn get date => text().map(const LocalDateConverter())();
+
+  /// The user's own words for what it was.
+  TextColumn get note => text().nullable()();
+
+  @override
+  List<String> get customConstraints => ['CHECK (amount > 0)'];
+}
+
+/// What was in the bank account when a month began, in hundredths. Added in
+/// version 5.
+class MonthlyBalances extends Table {
+  /// The first day of the month.
+  TextColumn get month => text().map(const LocalDateConverter())();
+  IntColumn get amount => integer()();
+
+  @override
+  Set<Column> get primaryKey => {month};
+
+  @override
+  List<String> get customConstraints => ["CHECK (month LIKE '____-__-01')"];
 }
 
 class Settings extends Table {

@@ -31,6 +31,7 @@ lib/
   features/
     dashboard/ calendar/ analytics/ search/ settings/
     opportunities/ milestones/ interviews/ events/ deadlines/
+    money/                                      Balance, entries, limits, report
     smart_import/                               Reads the details of an event from pasted text
     agenda/ notes/ reminders/ attachments/      Shared by the features above
 test/                     Mirrors lib/; support/ has the harness and sample data
@@ -66,6 +67,20 @@ Custom reminders and those counted in minutes or hours use exact alarms if the u
 `Fingerprint.compare` looks for a record that may be the same, by name, organizer, date and link. "Add to it" only fills empty fields and adds new dates.
 
 To improve the rules, add the text that was read wrongly to `test/features/smart_import_test.dart` first. That file also checks that no text of the maximum length takes long, because a careless pattern can take minutes.
+
+## Daily and weekly alerts
+
+These are ordinary events that repeat daily or on some weekdays. `AlertFormScreen` is a short form for them, and `AlertsScreen` lists them by their next start. There is no table or scheduler of their own, so the calendar, reminders, sharing and backups include them.
+
+## Money
+
+`MoneyBook` holds all entries and monthly balances, and calculates everything else: the balance, totals per category, what can be spent per day, and money that left without an entry. Nothing calculated is stored.
+
+- Amounts are whole hundredths (paise), because decimal fractions cannot be added exactly.
+- **The balance question.** `planBalanceQuestions` adds a notification for the 1st of the next months to the scheduler's plan, except where the balance is known. `BalanceQuestion` in the navigation shell asks when the app is opened. Both only start once the user has entered something under Money. The notification never contains an amount.
+- **A balance entered late.** `setCurrent` works back to the start of the month from the entries made so far, so nothing counts twice. If the month already has a balance, the difference becomes an entry, which keeps the report equal to the account.
+- **The pie chart.** Every category has a fixed colour. Slices also carry their icon and share, and the list below has every value, so the chart can be read without telling colours apart.
+- The CSV export puts an apostrophe before text that a spreadsheet app would run as a formula.
 
 ## Info cards
 
@@ -128,10 +143,11 @@ Exact versions are in `pubspec.lock`. These were added to the ones in the brief:
 
 ## Known limits
 
-- **Alarm limit.** Some phones allow an app about 500 pending alarms. The nearest 250 are scheduled, and the rest follow when the app is next opened.
+- **Alarm limit.** Some phones allow an app about 500 pending alarms. 250 are scheduled: the next one of every reminder, then the nearest of the others. The rest follow when the app is next opened.
 - **Delivery is not guaranteed.** Battery optimisation on some phones delays or drops alarms. Settings says so.
 - **Texts of scheduled reminders are not encrypted.** `flutter_local_notifications` keeps them in the app's private preferences, because Android must show them while the app is not running. "Hide details in notifications" leaves names and dates out.
 - **Smart Import is a set of rules.** It reads English texts about one event. Unusual wording can put a date under the wrong heading, so the user checks every import.
+- **Money knows only what the user enters.** The app has no connection to a bank, and one account is tracked.
 - **A forgotten backup password cannot be recovered.**
 - **A rooted or infected phone** can read whatever the running app can read.
 - Before Android 13, turning on the app lock also blocks screenshots.

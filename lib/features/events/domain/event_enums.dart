@@ -6,6 +6,7 @@ enum EventCategory {
   personal('Personal'),
   meeting('Meeting'),
   celebration('Celebration'),
+  contest('Contest'),
   custom('Custom');
 
   const EventCategory(this.label);

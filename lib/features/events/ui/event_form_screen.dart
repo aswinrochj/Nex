@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../app/constants/layout.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/domain/record_ref.dart';
 import '../../../core/utilities/clock.dart';
@@ -18,7 +17,7 @@ import '../../reminders/ui/reminder_field.dart';
 import '../../settings/data/settings_repository.dart';
 import '../data/event_repository.dart';
 import '../domain/event_enums.dart';
-import '../domain/recurrence_text.dart';
+import 'weekday_field.dart';
 
 typedef _Existing = ({Event event, List<ReminderSpec> reminders, String notes});
 
@@ -214,8 +213,9 @@ class _FormState extends ConsumerState<_Form> {
             },
           ),
         if (_recurrence == Recurrence.weekly)
-          _WeekdayField(
+          WeekdayField(
             value: _weekdays,
+            helper: 'Leave empty to repeat on the weekday of the date.',
             onChanged: (days) => _weekdays = days,
           ),
         if (repeats)
@@ -263,42 +263,6 @@ class _FormState extends ConsumerState<_Form> {
         ),
         AppTextField(controller: _notes, label: 'Notes', multiline: true),
       ],
-    );
-  }
-}
-
-/// Chooses weekdays as a bit mask. None selected means the start date's day.
-class _WeekdayField extends StatelessWidget {
-  const _WeekdayField({required this.value, required this.onChanged});
-
-  final int value;
-  final ValueChanged<int> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return FormField<int>(
-      initialValue: value,
-      builder: (field) => InputDecorator(
-        decoration: const InputDecoration(
-          labelText: 'On these days',
-          helperText: 'Leave empty to repeat on the weekday of the date.',
-        ),
-        child: Wrap(
-          spacing: Insets.sm,
-          children: [
-            for (final (index, name) in weekdayNames.indexed)
-              FilterChip(
-                label: Text(name),
-                selected: field.value! & (1 << index) != 0,
-                onSelected: (_) {
-                  final next = field.value! ^ (1 << index);
-                  field.didChange(next);
-                  onChanged(next);
-                },
-              ),
-          ],
-        ),
-      ),
     );
   }
 }

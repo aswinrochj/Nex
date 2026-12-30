@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../app/constants/layout.dart';
 import '../../../app/routes.dart';
 import '../../../core/domain/local_date.dart';
-import '../../../core/domain/record_ref.dart';
 import '../../../core/notifications/notification_scheduler.dart';
 import '../../../core/notifications/reminder_planner.dart';
 import '../../../core/utilities/formats.dart';
@@ -103,7 +102,7 @@ class _ReminderTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final opens = RecordRef.tryParse(item.payload);
+    final route = Routes.forPayload(item.payload);
     return Card(
       child: ListTile(
         leading: const Icon(Icons.notifications_active_outlined),
@@ -112,7 +111,7 @@ class _ReminderTile extends StatelessWidget {
           '${formatTime(LocalTime(item.fireAt.hour, item.fireAt.minute))}\n'
           '${item.body}',
         ),
-        onTap: opens == null ? null : () => context.push(Routes.record(opens)),
+        onTap: route == null ? null : () => context.push(route),
       ),
     );
   }

@@ -41,6 +41,8 @@ Future<void> fill(TestEnvironment env) async {
     o1Ref,
     ReminderSpec.absolute(d('2026-03-08'), t('18:30'), message: 'Pay the fee'),
   );
+  await env.money.setOpening(d('2026-03-01'), 500000);
+  await env.money.save(env.moneyEntry(note: 'Lunch'));
   await env.settings.setUserName('Asha');
   await env.settings.setThemeMode(ThemeMode.dark);
 }

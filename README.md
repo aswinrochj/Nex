@@ -2,7 +2,7 @@
 
 ![Five Nex screens: home, a hackathon, the calendar, an info card with a QR code, and analytics](docs/screenshots/overview.png)
 
-An offline Android app for tracking hackathons, internships, interviews, events, birthdays and deadlines. No account and no server: records stay on the phone.
+An offline Android app for tracking hackathons, internships, interviews, events, birthdays, deadlines and your money. No account and no server: records stay on the phone.
 
 What works, what was tested and what is left: [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md).
 
@@ -23,7 +23,7 @@ The records shown are made up.
 
 ## Smart Import
 
-New in 0.5.0. Paste a message, email or announcement about an event, and Nex fills in the details for you.
+Paste a message, email or announcement about an event, and Nex fills in the details for you.
 
 1. Open **Smart Import** from Home or from the top of Opportunities.
 2. Paste the text and press **Find details**.
@@ -44,6 +44,28 @@ What it does with them:
 - Keeps the original text as a note, unless you turn that off.
 
 It uses fixed rules, not an AI model. There is nothing to download, it works offline, and the text stays on the phone. It reads English text about one event at a time, and unusual wording can be read wrongly, so compare the result with the text. How it works: [Architecture](docs/ARCHITECTURE.md#smart-import).
+
+## Money
+
+New in 0.6.0. Keep track of your bank balance and what you spend. Open **Money** from Home.
+
+- **Balance.** Enter what is in your account once. After that, Nex asks again on the 1st of every month, with a notification and when you open the app.
+- **Spending and money received.** Add the amount, what it was for, a category and the date. The balance is worked out as you go.
+- **Low balance.** Below ₹100 the Money page and the card on Home turn red. You can change the amount or turn it off.
+- **Report.** A pie chart of where the money went, for a month, a year or all time, with the balance, the largest amounts and a comparison with the month before. Share it as a picture or as a spreadsheet file (CSV).
+- **Limits.** Set the most you want to spend in a month, in total or per category, and see how much is left for each day.
+- **Forgotten spending.** If the new balance does not match your entries, Nex tells you how much is missing.
+
+Nex is not connected to your bank. It knows only what you enter, and that is encrypted on the phone like everything else. Rupees are the default; you can choose another currency.
+
+## Daily and weekly alerts
+
+New in 0.6.0. For contests that take place on the same days every week, such as every Wednesday and Saturday, or for something you do every day.
+
+1. Open **Daily and weekly alerts** from Home and press **Add alert**.
+2. Choose "Every week" and the days, or "Every day", and the start time.
+
+Nex reminds you 15 minutes before and at the start, every time. You can change that for each alert. They are also in the calendar. Allow precise timing in Settings, or Android may deliver them late.
 
 ## Install
 

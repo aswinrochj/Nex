@@ -4,6 +4,8 @@ import 'package:flutter/material.dart' show ThemeMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/app_database.dart';
+import '../../../core/domain/local_date.dart';
+import '../../money/domain/money_settings.dart';
 import '../../reminders/domain/reminder_defaults.dart';
 import '../../reminders/domain/reminder_spec.dart';
 
@@ -13,6 +15,8 @@ class AppSettings {
     this.themeMode = ThemeMode.light,
     this.hideNotificationDetails = false,
     this.reminderDefaults = const {},
+    this.money = const MoneySettings(),
+    this.moneyAskedIn,
   });
 
   /// Shown in the greeting. Null if the user has not given one.
@@ -24,6 +28,11 @@ class AppSettings {
 
   /// Only the groups the user has changed.
   final Map<ReminderGroup, List<ReminderSpec>> reminderDefaults;
+
+  final MoneySettings money;
+
+  /// The last month in which the app asked for the bank balance by itself.
+  final LocalDate? moneyAskedIn;
 
   List<ReminderSpec> remindersFor(ReminderGroup group) =>
       reminderDefaults[group] ?? group.initial;
@@ -41,6 +50,8 @@ abstract interface class SettingsRepository {
     ReminderGroup group,
     List<ReminderSpec> specs,
   );
+  Future<void> setMoney(MoneySettings settings);
+  Future<void> setMoneyAskedIn(LocalDate month);
 }
 
 class DriftSettingsRepository implements SettingsRepository {
@@ -51,6 +62,8 @@ class DriftSettingsRepository implements SettingsRepository {
   static const _userName = 'userName';
   static const _theme = 'themeMode';
   static const _hideDetails = 'hideNotificationDetails';
+  static const _money = 'money';
+  static const _moneyAskedIn = 'moneyAskedIn';
   static String _reminders(ReminderGroup group) => 'reminders.${group.name}';
 
   @override
@@ -78,6 +91,11 @@ class DriftSettingsRepository implements SettingsRepository {
                 ReminderSpec.fromJson(item as Map<String, dynamic>),
             ],
       },
+      money: MoneySettings.fromJson(values[_money]),
+      moneyAskedIn: switch (values[_moneyAskedIn]) {
+        final String month => LocalDate.parse(month),
+        _ => null,
+      },
     );
   }
 
@@ -100,6 +118,14 @@ class DriftSettingsRepository implements SettingsRepository {
     ReminderGroup group,
     List<ReminderSpec> specs,
   ) => _write(_reminders(group), [for (final spec in specs) spec.toJson()]);
+
+  @override
+  Future<void> setMoney(MoneySettings settings) =>
+      _write(_money, settings.toJson());
+
+  @override
+  Future<void> setMoneyAskedIn(LocalDate month) =>
+      _write(_moneyAskedIn, '$month');
 }
 
 final settingsRepositoryProvider = Provider<SettingsRepository>(

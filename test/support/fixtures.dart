@@ -23,6 +23,8 @@ import 'package:productivity_app/features/interviews/data/interview_repository.d
 import 'package:productivity_app/features/interviews/domain/interview_enums.dart';
 import 'package:productivity_app/features/milestones/data/milestone_repository.dart';
 import 'package:productivity_app/features/milestones/domain/milestone_enums.dart';
+import 'package:productivity_app/features/money/data/money_repository.dart';
+import 'package:productivity_app/features/money/domain/money_category.dart';
 import 'package:productivity_app/features/notes/data/note_repository.dart';
 import 'package:productivity_app/features/opportunities/data/opportunity_repository.dart';
 import 'package:productivity_app/features/opportunities/domain/opportunity_enums.dart';
@@ -136,6 +138,7 @@ class TestEnvironment {
   late final deadlines = DriftDeadlineRepository(db, notes, reminders, clock);
   late final interviews = DriftInterviewRepository(db, notes, reminders, clock);
   late final agenda = DriftAgendaRepository(db);
+  late final money = DriftMoneyRepository(db, clock);
   late final imports = ImportRepository(
     db: db,
     opportunities: opportunities,
@@ -241,6 +244,22 @@ class TestEnvironment {
     date: d(date),
     priority: priority,
     status: status,
+    createdAt: now,
+    updatedAt: now,
+  );
+
+  MoneyEntry moneyEntry({
+    String id = 'x1',
+    int amount = 25000,
+    MoneyCategory category = MoneyCategory.food,
+    String date = '2026-03-04',
+    String? note,
+  }) => MoneyEntry(
+    id: id,
+    amount: amount,
+    category: category,
+    date: d(date),
+    note: note,
     createdAt: now,
     updatedAt: now,
   );

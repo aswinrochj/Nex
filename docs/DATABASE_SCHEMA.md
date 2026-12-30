@@ -1,4 +1,4 @@
-# Database schema (v4)
+# Database schema (v5)
 
 Defined in `lib/core/database/tables.dart`, with Drift on SQLite. The file is encrypted, so ordinary SQLite tools cannot open it. See [Encryption](ARCHITECTURE.md#encryption).
 
@@ -34,6 +34,10 @@ Every table below also has `id` and, unless noted, `created_at` and `updated_at`
 **events**: `name`, `category`, `person_or_organizer?`, `date`, `start_time?`, `end_time?`, `location?`, `link?`, `description?`, `recurrence` (none, daily, weekly, monthly, yearly), `recurrence_interval`, `recurrence_weekdays?` (bit mask), `recurrence_until?` (date), `leap_day_rule` (feb28, mar1)
 
 **deadlines**: `title`, `description?`, `link?`, `category`, `date`, `time?`, `priority`, `status` (pending, in progress, completed, cancelled), `completed_at?`
+
+**money_entries**: `amount` (in hundredths, always positive), `category` (also says whether it was spent or received), `date`, `note?`
+
+**monthly_balances**: `month` (primary key, the first day of the month), `amount` (what was in the account when it began, in hundredths; can be negative). No `id` or timestamps. The current balance is not stored: it is this amount plus what was received minus what was spent.
 
 ## Shared tables
 
@@ -81,7 +85,7 @@ Rows go by `ON DELETE CASCADE` in one transaction. After it commits, the app can
 ## Indexes
 
 - Every foreign key column.
-- `date` on milestones, interview_rounds, events and deadlines (calendar, dashboard).
+- `date` on milestones, interview_rounds, events, deadlines and money_entries.
 - `status` on opportunities, interviews and deadlines; `category` on opportunities.
 - `fire_at` on scheduled_notifications.
 - Partial unique: milestones(`opportunity_id`) where `category` is registration deadline.
@@ -94,8 +98,9 @@ Rows go by `ON DELETE CASCADE` in one transaction. After it commits, the app can
 | 2 | `reminders` gains `opportunity_id` and `message`. SQLite cannot change a `CHECK`, so the table is rebuilt and its rows copied |
 | 3 | `events` and `deadlines` gain `link` |
 | 4 | Same tables. More opportunity categories: conference, fellowship, paper submission, webinar, placement. The new number makes older apps refuse such backups with a clear message |
+| 5 | New tables `money_entries` and `monthly_balances`. New event category: contest |
 
-Backups from every earlier version can be restored: missing columns stay empty.
+Backups from every earlier version can be restored: missing columns and tables stay empty.
 
 To change a table:
 

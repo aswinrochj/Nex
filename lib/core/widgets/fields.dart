@@ -177,6 +177,7 @@ class TimeField extends StatelessWidget {
     required this.label,
     required this.value,
     required this.onChanged,
+    this.isRequired = false,
     this.validator,
     super.key,
   });
@@ -184,6 +185,7 @@ class TimeField extends StatelessWidget {
   final String label;
   final LocalTime? value;
   final ValueChanged<LocalTime?> onChanged;
+  final bool isRequired;
   final FormFieldValidator<LocalTime>? validator;
 
   @override
@@ -193,7 +195,7 @@ class TimeField extends StatelessWidget {
       icon: Icons.schedule,
       value: value,
       format: formatTime,
-      isRequired: false,
+      isRequired: isRequired,
       validator: validator,
       onChanged: onChanged,
       pick: (context, current) => pickTime(context, initial: current),

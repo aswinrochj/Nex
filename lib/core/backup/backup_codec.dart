@@ -21,6 +21,8 @@ Map<String, TableInfo> backupTables(AppDatabase db) => {
   'notes': db.notes,
   'attachments': db.attachments,
   'reminders': db.reminders,
+  'moneyEntries': db.moneyEntries,
+  'monthlyBalances': db.monthlyBalances,
   'settings': db.settings,
 };
 
@@ -89,6 +91,10 @@ class BackupData {
     final tables = <String, List<BackupRow>>{};
     for (final name in _tableNames) {
       if (name == 'attachments' && !hasAttachments) continue;
+      if (version < (_addedIn[name] ?? 0)) {
+        tables[name] = const [];
+        continue;
+      }
       final rows = json[name];
       if (rows is! List) throw damaged;
       tables[name] = [
@@ -122,8 +128,13 @@ class BackupData {
     'notes',
     'attachments',
     'reminders',
+    'moneyEntries',
+    'monthlyBalances',
     'settings',
   ];
+
+  /// Tables that backups of earlier versions do not have.
+  static const _addedIn = {'moneyEntries': 5, 'monthlyBalances': 5};
 
   final int schemaVersion;
   final DateTime exportedAt;

@@ -134,7 +134,7 @@ void main() {
       expect(await env.db.select(env.db.deadlines).get(), isEmpty);
 
       await tester.tap(find.text('Replace and restore'));
-      await settleFiles(tester, find.textContaining('Restored 4 records'));
+      await settleFiles(tester, find.textContaining('Restored 5 records'));
       expect(await env.db.select(env.db.deadlines).get(), hasLength(1));
     });
   });

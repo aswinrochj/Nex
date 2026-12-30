@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/money/ui/balance_dialog.dart';
 import 'constants/layout.dart';
 
 typedef _Destination = ({String label, IconData icon, IconData selectedIcon});
@@ -42,7 +43,10 @@ class AppShell extends StatelessWidget {
       shell.goBranch(index, initialLocation: index == shell.currentIndex);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      BalanceQuestion(child: _layout(context));
+
+  Widget _layout(BuildContext context) {
     if (MediaQuery.sizeOf(context).width < Breakpoints.rail) {
       return Scaffold(
         body: shell,

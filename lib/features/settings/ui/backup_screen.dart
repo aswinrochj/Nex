@@ -180,7 +180,8 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         count('opportunities') +
         count('interviews') +
         count('events') +
-        count('deadlines');
+        count('deadlines') +
+        count('moneyEntries');
     return 'Restored ${plural(records, 'record')}. Reminders are being set '
         'again.';
   }
@@ -345,6 +346,7 @@ class _RestorePreview extends StatelessWidget {
     'events': 'Events',
     'deadlines': 'Deadlines',
     'notes': 'Notes',
+    'moneyEntries': 'Money entries',
   };
 
   @override

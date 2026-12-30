@@ -48,8 +48,9 @@ class NotificationScheduler {
     required this._now,
   }) : _db = database;
 
-  /// Some phones reject more than 500 alarms per app. The nearest ones are
-  /// scheduled, and the rest follow when the app is next opened.
+  /// Some phones reject more than 500 alarms per app. The next one of every
+  /// reminder is scheduled, then the nearest of the others, and the rest follow
+  /// when the app is next opened.
   static const maxPending = 250;
 
   final AppDatabase _db;
@@ -91,13 +92,33 @@ class NotificationScheduler {
       for (final row in rows)
         (id: row.id, owner: _ownerOf(row), spec: row.spec),
     ];
-    return planNotifications(
+    final records = planNotifications(
       items: items,
       subjects: await _agenda.subjects({
         for (final reminder in reminders)
           if (reminder.spec.isCustom) reminder.owner,
       }),
       reminders: reminders,
+      hideDetails: hideDetails,
+    );
+    return [...records, ...await _balanceQuestions(today, hideDetails)]
+      ..sort((a, b) => a.fireAt.compareTo(b.fireAt));
+  }
+
+  /// Only for people who use the Money section.
+  Future<List<PlannedNotification>> _balanceQuestions(
+    LocalDate today,
+    bool hideDetails,
+  ) async {
+    if (!(await _settings.read()).money.asksMonthly) return const [];
+    final balances = await _db.select(_db.monthlyBalances).get();
+    if (balances.isEmpty) {
+      final entries = await (_db.select(_db.moneyEntries)..limit(1)).get();
+      if (entries.isEmpty) return const [];
+    }
+    return planBalanceQuestions(
+      today: today,
+      answered: {for (final row in balances) row.month},
       hideDetails: hideDetails,
     );
   }
@@ -125,19 +146,26 @@ class NotificationScheduler {
     final access = await _gateway.access();
     final now = _now().toUtc();
 
-    final wanted = <DeliveryKey, PlannedNotification>{};
+    // The next delivery of every reminder comes first, so that daily alerts
+    // cannot push out a deadline that is far away.
+    final next = <String, PlannedNotification>{};
+    final later = <PlannedNotification>[];
     final due = <DeliveryKey>{};
-    var waiting = 0;
     final hideDetails = (await _settings.read()).hideNotificationDetails;
     for (final item in await _plan(hideDetails: hideDetails)) {
       if (!_gateway.toInstant(item.fireAt).isAfter(now)) {
         due.add(item.key);
-      } else if (wanted.length < maxPending) {
-        wanted[item.key] = item;
+      } else if (next.containsKey(item.key.reminderId)) {
+        later.add(item);
       } else {
-        waiting++;
+        next[item.key.reminderId] = item;
       }
     }
+    final wanted = {
+      for (final item in [...next.values, ...later].take(maxPending))
+        item.key: item,
+    };
+    final waiting = next.length + later.length - wanted.length;
 
     final pending = await _gateway.pendingIds();
     final ledger = {
@@ -264,6 +292,8 @@ List<TableInfo> _sources(AppDatabase db) => [
   db.events,
   db.deadlines,
   db.reminders,
+  db.moneyEntries,
+  db.monthlyBalances,
 ];
 
 final upcomingRemindersProvider =

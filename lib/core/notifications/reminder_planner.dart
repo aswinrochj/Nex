@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../app/routes.dart';
 import '../../features/agenda/domain/agenda_item.dart';
 import '../../features/reminders/domain/reminder_spec.dart';
 import '../domain/local_date.dart';
@@ -113,6 +114,32 @@ List<PlannedNotification> planNotifications({
     }
   }
   return planned.values.toList()..sort((a, b) => a.fireAt.compareTo(b.fireAt));
+}
+
+/// Asks for the bank balance at the start of this month and of the next ones,
+/// except where the user has [answered] already.
+List<PlannedNotification> planBalanceQuestions({
+  required LocalDate today,
+  required Set<LocalDate> answered,
+  required bool hideDetails,
+}) {
+  const spec = ReminderSpec.daysBefore(0, LocalTime(9, 0));
+  return [
+    for (var i = 0; i <= 6; i++)
+      if (today.firstOfMonth.addMonths(i) case final month
+          when !answered.contains(month))
+        PlannedNotification(
+          key: (reminderId: 'money.balance', occurrence: month),
+          fireAt: spec.fireAt(month, null)!,
+          title: hideDetails ? 'Reminder' : 'What is your bank balance?',
+          body: hideDetails
+              ? 'Open the app to see the details.'
+              : 'A new month has started. Enter your balance to keep track of '
+                    'your money.',
+          payload: Routes.money,
+          spec: spec,
+        ),
+  ];
 }
 
 List<String> _when(ReminderSubject about, LocalDate seenOn) {

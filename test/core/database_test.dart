@@ -50,6 +50,11 @@ void main() {
       'a reminder without its amount':
           'INSERT INTO reminders (id, milestone_id, kind) '
           "SELECT 'r', id, 'minutesBefore' FROM milestones",
+      'money without an amount':
+          'INSERT INTO money_entries (id, amount, category, date, created_at, '
+          "updated_at) VALUES ('x', 0, 'food', '2026-03-01', 0, 0)",
+      'a balance in the middle of a month':
+          "INSERT INTO monthly_balances VALUES ('2026-03-02', 100)",
     };
     for (final MapEntry(key: name, value: sql) in cases.entries) {
       test(name, () async {

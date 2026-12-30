@@ -12,6 +12,11 @@ abstract final class Routes {
   static const deadlines = '/deadlines';
   static const search = '/search';
   static const smartImport = '/import';
+  static const alerts = '/alerts';
+  static const newAlert = '/alerts/new';
+  static const money = '/money';
+  static const moneyReport = '/money/report';
+  static const moneySettings = '/money/settings';
   static const settings = '/settings';
   static const upcomingReminders = '/reminders';
   static const reminderSettings = '/settings/reminders';
@@ -29,6 +34,17 @@ abstract final class Routes {
   static String newMilestone(String opportunityId) =>
       '/opportunity/$opportunityId/milestone';
   static String newRound(String interviewId) => '/interview/$interviewId/round';
+
+  static String newMoneyEntry({required bool income}) =>
+      income ? '/money/new?income=true' : '/money/new';
+  static String moneyEntry(String id) => '/money/entry/$id';
+
+  /// Where a tapped notification leads, or null if [payload] is unknown.
+  static String? forPayload(String? payload) {
+    if (payload == money) return money;
+    final ref = RecordRef.tryParse(payload);
+    return ref == null ? null : record(ref);
+  }
 
   /// The screen that shows a record. Milestones and rounds open their editor.
   static String record(RecordRef ref) => switch (ref.type) {

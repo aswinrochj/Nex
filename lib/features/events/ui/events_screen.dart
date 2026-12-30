@@ -25,6 +25,7 @@ IconData iconOf(EventCategory category) => switch (category) {
   EventCategory.personal => Icons.person_outline,
   EventCategory.meeting => Icons.groups_outlined,
   EventCategory.celebration => Icons.celebration_outlined,
+  EventCategory.contest => Icons.emoji_events_outlined,
   EventCategory.custom => Icons.event_outlined,
 };
 

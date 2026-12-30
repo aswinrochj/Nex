@@ -11,6 +11,7 @@ import 'package:productivity_app/core/security/app_lock.dart';
 import 'package:productivity_app/core/utilities/clock.dart';
 import 'package:productivity_app/features/attachments/data/attachment_store.dart';
 import 'package:productivity_app/features/cards/ui/card_screen.dart';
+import 'package:productivity_app/features/money/ui/money_report_screen.dart';
 import 'package:productivity_app/features/settings/data/settings_repository.dart';
 
 import 'fixtures.dart';
@@ -39,6 +40,7 @@ Future<TestEnvironment> pumpApp(
   Size size = const Size(360, 740),
   double textScale = 1,
   CardSharer? shareCard,
+  ReportSharer? shareReport,
   Authenticator? authenticator,
 }) async {
   final environment = env ?? TestEnvironment();
@@ -62,6 +64,8 @@ Future<TestEnvironment> pumpApp(
           authenticator ?? FakeAuthenticator(),
         ),
         if (shareCard != null) cardSharerProvider.overrideWithValue(shareCard),
+        if (shareReport != null)
+          reportSharerProvider.overrideWithValue(shareReport),
         automaticBackupProvider.overrideWith(_NoAutomaticBackup.new),
         initialSettingsProvider.overrideWithValue(
           await environment.settings.read(),

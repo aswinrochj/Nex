@@ -24,6 +24,10 @@ enum ReminderGroup {
     ReminderSpec.daysBefore(1, _morning),
     ReminderSpec.daysBefore(0, _morning),
   ]),
+  contest('Contests, daily and weekly alerts', [
+    ReminderSpec.minutesBefore(15),
+    ReminderSpec.minutesBefore(0),
+  ]),
   event('Other events', [ReminderSpec.daysBefore(1, _morning)]),
   deadline('General deadlines', [
     ReminderSpec.daysBefore(4, _morning),
@@ -39,8 +43,10 @@ enum ReminderGroup {
     return otherMilestone;
   }
 
-  factory ReminderGroup.forEvent(EventCategory category) =>
-      category.repeatsYearly ? birthday : event;
+  factory ReminderGroup.forEvent(EventCategory category) {
+    if (category == EventCategory.contest) return contest;
+    return category.repeatsYearly ? birthday : event;
+  }
 
   final String label;
   final List<ReminderSpec> initial;

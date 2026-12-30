@@ -5,7 +5,7 @@ An item is ticked only when it is implemented and tested. "Device" means the rel
 ## Phases
 
 - [x] **1. Setup and UI foundation**: themes, navigation, configurable name, Nex icon
-- [x] **2. Database**: 15 tables, constraints, cascades, exported schemas, migrations from every earlier version
+- [x] **2. Database**: 17 tables, constraints, cascades, exported schemas, migrations from every earlier version
 - [x] **3. Opportunities and milestones**: search, filters, sorting, duplicate, team, links, timeline, notes, attachments
 - [x] **4. Events, birthdays, deadlines**: recurrence including 29 February, priority, status
 - [x] **5. Interviews**: several rounds, checklist, preparation notes, follow-up date
@@ -17,6 +17,7 @@ An item is ticked only when it is implemented and tested. "Device" means the rel
 - [x] **Requested after 0.2.0 (0.3.0)**: info card on every record, QR code, sharing as a picture with a message and link, link field for events and deadlines
 - [x] **Requested after 0.3.0 (0.4.0)**: records, attachments and automatic backups encrypted on the phone, exports encrypted with a password and restored in the app, optional app lock, recovery screen, no copies in Android's backup or phone transfer
 - [x] **Requested after 0.4.0 (0.5.0)**: Smart Import, which reads the details of an event from pasted text with fixed rules, review before saving, duplicate check, five more opportunity categories
+- [x] **Requested after 0.5.0 (0.6.0)**: Money, with the bank balance asked on the 1st of every month, spending and money received, a low balance warning, a report with a pie chart for a month, a year or all time, sharing as picture or CSV, spending limits, unrecorded spending. Daily and weekly alerts for contests on fixed weekdays
 - [ ] **10. Testing and release**: see "Left to do"
 
 ## Acceptance criteria
@@ -37,7 +38,7 @@ An item is ticked only when it is implemented and tested. "Device" means the rel
 | 12 | Import and restore | Tests with damaged and hostile files; imported with the file picker on the device |
 | 13 | Attachments managed and backed up | Tests; added on the device; checksum in the exported ZIP checked |
 | 14 | Notifications after a reboot | Device: delivered on the minute after a reboot, without opening the app |
-| 15 | Migrations preserve records | Tests that upgrade databases of versions 1 and 2 with records in every table; earlier app versions updated on the device; version 1 backup restored |
+| 15 | Migrations preserve records | Tests that upgrade databases of every earlier version with records in every table; earlier app versions updated on the device; version 1 backup restored |
 | 16 | Critical tests pass | See below |
 | 17 | Release APK | Builds, installs and runs |
 | 18 | Data encrypted on the phone | Tests; device: after updating from 0.3.0 with data, all records and the attachment were there and a search of all app files found none of their text |
@@ -47,7 +48,7 @@ An item is ticked only when it is implemented and tested. "Device" means the rel
 ## Tests
 
 - `flutter analyze`: no issues
-- `flutter test`: 287 tests pass
+- `flutter test`: 334 tests pass
 - `integration_test/full_flow_test.dart`: passes on the emulator in airplane mode
 - Performance, on a laptop with about 9,000 records: screens load their data in under 0.15 s, a full restore takes 1.3 s
 
@@ -56,6 +57,7 @@ Bugs that testing found, now fixed and covered by tests:
 - The database accepted a reminder without its number of days or minutes.
 - Two "Add" buttons shared a tag, which raised an error during screen changes.
 - Calendar days were narrower than the recommended 48 px touch size.
+- Opening Money from the notification on the 1st showed the month before.
 - Moving an event to a time already past, or changing time zone, could leave the old alarm in place.
 
 ## Left to do

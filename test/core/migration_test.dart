@@ -40,6 +40,10 @@ void main() {
           sample.db.reminders,
         )..where((t) => t.opportunityId.isNotNull())).go();
       }
+      if (version < 5) {
+        await sample.db.delete(sample.db.moneyEntries).go();
+        await sample.db.delete(sample.db.monthlyBalances).go();
+      }
       if (version < 3) {
         await sample.db
             .update(sample.db.events)

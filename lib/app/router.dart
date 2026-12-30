@@ -12,6 +12,8 @@ import '../features/deadlines/ui/deadline_detail_screen.dart';
 import '../features/deadlines/ui/deadline_form_screen.dart';
 import '../features/deadlines/ui/deadlines_screen.dart';
 import '../features/events/domain/event_enums.dart';
+import '../features/events/ui/alert_form_screen.dart';
+import '../features/events/ui/alerts_screen.dart';
 import '../features/events/ui/event_detail_screen.dart';
 import '../features/events/ui/event_form_screen.dart';
 import '../features/events/ui/events_screen.dart';
@@ -20,6 +22,10 @@ import '../features/interviews/ui/interview_form_screen.dart';
 import '../features/interviews/ui/interviews_screen.dart';
 import '../features/interviews/ui/round_form_screen.dart';
 import '../features/milestones/ui/milestone_form_screen.dart';
+import '../features/money/ui/money_entry_screen.dart';
+import '../features/money/ui/money_report_screen.dart';
+import '../features/money/ui/money_screen.dart';
+import '../features/money/ui/money_settings_screen.dart';
 import '../features/opportunities/domain/opportunity_enums.dart';
 import '../features/opportunities/ui/opportunities_screen.dart';
 import '../features/opportunities/ui/opportunity_detail_screen.dart';
@@ -53,6 +59,18 @@ final routerProvider = Provider<GoRouter>((ref) {
       _page(Routes.deadlines, (_) => const DeadlinesScreen()),
       _page(Routes.search, (_) => const SearchScreen()),
       _page(Routes.smartImport, (_) => const ImportScreen()),
+      _page(Routes.alerts, (_) => const AlertsScreen()),
+      _page(Routes.newAlert, (_) => const AlertFormScreen()),
+      _page(Routes.money, (_) => const MoneyScreen()),
+      _page(Routes.moneyReport, (_) => const MoneyReportScreen()),
+      _page(Routes.moneySettings, (_) => const MoneySettingsScreen()),
+      _page(
+        '/money/new',
+        (state) => MoneyEntryScreen(
+          isIncome: state.uri.queryParameters['income'] == 'true',
+        ),
+      ),
+      _page('/money/entry/:id', (state) => MoneyEntryScreen(id: _id(state))),
       _page(Routes.settings, (_) => const SettingsScreen()),
       _page(Routes.upcomingReminders, (_) => const UpcomingRemindersScreen()),
       _page(Routes.reminderSettings, (_) => const ReminderSettingsScreen()),

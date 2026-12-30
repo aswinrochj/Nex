@@ -10,6 +10,7 @@ import '../../features/deadlines/domain/deadline_enums.dart';
 import '../../features/events/domain/event_enums.dart';
 import '../../features/interviews/domain/interview_enums.dart';
 import '../../features/milestones/domain/milestone_enums.dart';
+import '../../features/money/domain/money_category.dart';
 import '../../features/opportunities/domain/opportunity_enums.dart';
 import '../../features/reminders/domain/reminder_spec.dart';
 import '../domain/local_date.dart';
@@ -35,6 +36,8 @@ part 'app_database.g.dart';
     Attachments,
     Reminders,
     ScheduledNotifications,
+    MoneyEntries,
+    MonthlyBalances,
     Settings,
   ],
 )
@@ -66,7 +69,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Increase for every schema change, and add a step to [migration] and a
   /// case to test/core/migration_test.dart.
-  static const currentVersion = 4;
+  static const currentVersion = 5;
 
   @override
   int get schemaVersion => currentVersion;
@@ -91,6 +94,11 @@ class AppDatabase extends _$AppDatabase {
       }
       // Version 4 has the same tables, but more opportunity categories. The
       // new number makes older apps refuse its backups with a clear message.
+      if (from < 5) {
+        await m.createTable(moneyEntries);
+        await m.createIndex(moneyEntriesDate);
+        await m.createTable(monthlyBalances);
+      }
     },
     beforeOpen: (details) => customStatement('PRAGMA foreign_keys = ON'),
   );

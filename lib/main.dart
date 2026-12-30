@@ -17,7 +17,6 @@ import 'app/router.dart';
 import 'core/backup/backup_service.dart';
 import 'core/database/app_database.dart';
 import 'core/database/database_encryption.dart';
-import 'core/domain/record_ref.dart';
 import 'core/notifications/android_notification_gateway.dart';
 import 'core/notifications/notification_gateway.dart';
 import 'core/notifications/notification_scheduler.dart';
@@ -113,9 +112,9 @@ Future<ProviderContainer> bootstrap() async {
   );
 
   void open(String? payload) {
-    final ref = RecordRef.tryParse(payload);
-    if (ref == null) return;
-    unawaited(container.read(routerProvider).push(Routes.record(ref)));
+    final route = Routes.forPayload(payload);
+    if (route == null) return;
+    unawaited(container.read(routerProvider).push(route));
   }
 
   await gateway.initialize(onOpen: open);

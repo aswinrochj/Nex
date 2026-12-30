@@ -16,6 +16,7 @@ import '../../agenda/data/agenda_repository.dart';
 import '../../agenda/domain/agenda_item.dart';
 import '../../agenda/ui/agenda_tile.dart';
 import '../../deadlines/data/deadline_repository.dart';
+import '../../money/ui/money_card.dart';
 import '../../opportunities/providers/opportunity_providers.dart';
 import '../../settings/data/settings_repository.dart';
 import '../domain/dashboard_agenda.dart';
@@ -108,19 +109,40 @@ class DashboardScreen extends ConsumerWidget {
                   onTap: () => context.push(Routes.deadlines),
                 ),
               ]),
+              const SizedBox(height: Insets.md),
+              const MoneyCard(),
               const SectionHeader('Quick add'),
               QuickActions(onSelected: (action) => context.push(action.route)),
               const SizedBox(height: Insets.sm),
               Card(
-                child: ListTile(
-                  leading: Icon(
-                    Icons.content_paste_go,
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                  title: const Text('Smart Import'),
-                  subtitle: const Text('Paste a text to fill in the details'),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.push(Routes.smartImport),
+                child: Column(
+                  children: [
+                    ListTile(
+                      leading: Icon(
+                        Icons.content_paste_go,
+                        color: theme.colorScheme.primary,
+                      ),
+                      title: const Text('Smart Import'),
+                      subtitle: const Text(
+                        'Paste a text to fill in the details',
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => context.push(Routes.smartImport),
+                    ),
+                    const Divider(),
+                    ListTile(
+                      leading: Icon(
+                        Icons.event_repeat,
+                        color: theme.colorScheme.primary,
+                      ),
+                      title: const Text('Daily and weekly alerts'),
+                      subtitle: const Text(
+                        'For contests on the same days every week',
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => context.push(Routes.alerts),
+                    ),
+                  ],
                 ),
               ),
               _section('Overdue', agenda.overdue),
